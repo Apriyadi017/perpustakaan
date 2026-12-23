@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Untuk tugas/demo: aplikasi memakai login buatan sendiri (bukan Firebase
+    // Auth), jadi koleksi di bawah ini terbuka bagi siapa pun yang punya
+    // konfigurasi proyek. Jangan simpan data asli di sini.
+    match /{koleksi}/{id} {
+      allow read, write: if koleksi in
+        ['users', 'usernames', 'categories', 'books', 'loans',
+         'reset_requests', 'counters'];
+    }
+  }
+}
